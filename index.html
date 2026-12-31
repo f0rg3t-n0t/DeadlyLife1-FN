@@ -665,7 +665,45 @@
 <button class="nav-button" onclick="goTo('badak')">나가기</button>
 </div>
 
-    
+<!-- 저택 뒤편:산책로:오른쪽 길 --> 
+<div id="jogak" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[오른쪽 길]</span><br><br>눈으로 만든 거대한 조각상. 오늘 점심까지만 해도 없었던 것 같은데...</p>
+<button onclick="goTo('evi4')">조각상을 자세히 들여다본다</button><br>
+<button class="nav-button" onclick="goTo('back-right')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:오른쪽 길 --> 
+<div id="evi4" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[오른쪽 길]</span><br><br>일부는 아주 정교하고, 일부는 어설프다.</p>
+<button class="nav-button" onclick="goTo('jogak')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:여로 개인실--> 
+<div id="yeoroom" class="hidden">
+<p><span style="font-weight: bold;">[내빈용 객실]/[여로의 개인실]</span><br><br>여로의 개인실.<br>전체적으로 정돈되지 않고 어수선하다.<br>특히 책상에는 원고지가 무수히 쌓여 있고, 그 위를 연필이 굴러다닌다.
+<br>원고지 일부에는 무언가 적었지만 지운 흔적이 남아 있다.<br>방의 <span style="color: #632424;">쓰레기통</span>에 무언가 버려져 있는 듯한데...</p>
+<button onclick="goTo('evi8')">쓰레기통</button><br>  
+<button class="nav-button" onclick="goTo('guest-suite')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:여로 개인실--> 
+<div id="evi8" class="hidden">
+<p><span style="font-weight: bold;">[내빈용 객실]/[여로의 개인실]<br>[쓰레기통]</span><br><br>
+쓰다 만 원고지가 구겨진 채로 버려져 있다. 몇 번이고 지우고 덧쓴 듯, 읽을 수 있는 문장은 일부뿐이다.
+<em>「……그 마주침이 우연이듯이, 그 살인 사건 또한 결코 계획된 것이 아니다.」</em></p>
+<button id="e6" onclick="ev6('e6')">다른 것은 없는지 본다</button><br>
+<button class="nav-button" onclick="goTo('yeoroom')">나가기</button>
+</div>
+
+ <!-- 저택 뒤편:산책로:여로 개인실--> 
+<div id="evi6" class="hidden">
+<p><span style="font-weight: bold;">[내빈용 객실]/[여로의 개인실]<br>[쓰레기통]</span><br><br>
+원고지 아래를 들춰 보니 연필밥이 수북하게 쌓여 있다.<br>
+연필밥 사이로 약간의 혈흔이 묻어 있다.</p>
+<button class="nav-button" onclick="goTo('yeoroom')">나가기</button>
+</div>
+
+  
 <!-- !!!!여기서부터 스크립트!!!! -->
   <script>
   // 애니메이션이 끝난 뒤 hover 작동 허용
