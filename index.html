@@ -27,7 +27,7 @@
   border-radius: 8px;
   box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.15);
   font-family: monospace;
-  color: #DA0202;
+  color: #632424;
   border: 1px solid #ddd;
   min-width: 180px;
 }
@@ -51,7 +51,7 @@
 }
 
 #persistent-nav button {
-  background-color: #DA0202;
+  background-color: #632424;
   color: white;
   border: none;
   border-radius: 4px;
@@ -64,7 +64,7 @@
 }
 
 #persistent-nav button:hover {
-  background-color: #8f1818;
+  background-color: #421212;
 }
 
 #character-icon {
@@ -77,7 +77,7 @@
 #user-text > div {
   font-size: 14px;
   line-height: 1.4;
-  color: #DA0202;  /* 혹시 상속이 안 될 수도 있으니 명시 */
+  color: #632424;  /* 혹시 상속이 안 될 수도 있으니 명시 */
 }
     #bgm-player {
       position: fixed;
@@ -89,7 +89,7 @@
       box-shadow: 0 0 10px rgba(0,0,0,0.2);
     }
     #bgm-player button {
-      background-color: #DA0202 !important;
+      background-color: #632424 !important;
       color: white;
     }
 
@@ -107,7 +107,7 @@
       font-size: 1.1em;
       white-space: nowrap;
       overflow: hidden;
-      border-right: 2px solid #DA0202;
+      border-right: 2px solid #632424;
       width: 0;
       animation: typing 3s steps(30, end) forwards, blink 0.75s step-end infinite;
       margin-bottom: 1em;
@@ -138,13 +138,13 @@
       padding: 10px 20px;
       margin: 10px;
       border: none;
-      background-color: #DA0202;
+      background-color: #632424;
       color: white;
       border-radius: 10px;
       cursor: pointer;
     }
     button:hover {
-      background-color: #8f1818;
+      background-color: #421212;
     }
     .nav-button {
       background-color: #444 !important;
@@ -159,7 +159,7 @@
 /* Login and authentication */
 #login-page { box-sizing:border-box; width:90%; max-width:380px; margin:20px auto; background:#fafafa; border:1px solid #b5b5b5; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,.06),0 16px 35px rgba(0,0,0,.15); overflow:hidden; animation:loginFloat 1.5s cubic-bezier(.16,1,.3,1) both; }
 .login-header { display:flex; justify-content:flex-end; align-items:center; padding:8px 14px; background:#eaeaea; }
-.login-close { position:relative; display:block; width:24px; height:24px; background:#DA0202; border-radius:5px; }
+.login-close { position:relative; display:block; width:24px; height:24px; background:#632424; border-radius:5px; }
 .login-close::before,.login-close::after { content:''; position:absolute; left:50%; top:50%; width:14px; height:2.8px; background:white; border-radius:1px; transform:translate(-50%,-50%) rotate(45deg); }
 .login-close::after { transform:translate(-50%,-50%) rotate(-45deg); }
 .login-divider { height:1px; background:#ccc; }
@@ -170,7 +170,7 @@
 #login-error:empty { display:none; }
 @keyframes loginFloat { from { opacity:0; transform:translateY(18px); filter:blur(3px); } to { opacity:1; transform:translateY(0); filter:blur(0); } }
 #auth-content { padding:26px 23px 28px; text-align:left; color:#333; font-size:13px; line-height:1.8; }
-.auth-label { color:#DA0202; font-weight:bold; }
+.auth-label { color:#632424; font-weight:bold; }
 #auth-name { margin-left:12px; font-size:14px; }
 .auth-status { font-family:monospace; font-style:italic; color:#808080; min-height:24px; }
 #auth-status1 { margin:3px 0 19px; }
@@ -180,7 +180,7 @@
 .auth-step.auth-visible { visibility:visible; animation:authReveal .45s ease both; }
 @keyframes authReveal { from {opacity:0;transform:translateY(4px)} to {opacity:1;transform:translateY(0)} }
 #auth-track { height:4px; background:#dedede; border-radius:3px; overflow:hidden; }
-#auth-progress { height:100%; width:0; background:#DA0202; border-radius:3px; transition:width 1.5s ease-in-out; }
+#auth-progress { height:100%; width:0; background:#632424; border-radius:3px; transition:width 1.5s ease-in-out; }
 #auth-welcome { text-align:center; margin-top:20px; font-size:14px; letter-spacing:1px; font-weight:500; }
 #login-page.auth-exit { animation:authExit .6s ease-in both; }
 @keyframes authExit { to {opacity:0;transform:translateY(-12px);filter:blur(3px)} }
@@ -344,19 +344,19 @@
   </div>
 
     <!-- guide 페이지 -->
-<div id="guide" class="hidden" style="padding: 3em; text-align: left; text-align: left; max-width: 700px; margin: 0 auto; background: white; border: 3px solid #DA0202; border-radius: 10px; color: black;">
-  <p><span style="font-weight: bold; color: #DA0202;">조사 가이드</span><br><br><br>
+<div id="guide" class="hidden" style="padding: 3em; text-align: left; text-align: left; max-width: 700px; margin: 0 auto; background: white; border: 3px solid #632424; border-radius: 10px; color: black;">
+  <p><span style="font-weight: bold; color: #632424;">조사 가이드</span><br><br><br>
     웹에서는 클릭, 모바일에서는 터치로 진행합니다. 자유롭게 종료하고 재실행하셔도 좋지만, 창을 닫거나 뒤로가기/새로고침할 시 진행 경과가 초기화되니 주의해 주세요.<br>
     본 조사는 별도의 서버를 사용하지 않기 때문에 세션을 종료하면 결과가 저장되지 않습니다.<br><br>
-    메인 화면에서 '조사 종료→조사 마치기' 를 클릭하면 획득 코인을 알려 주는 화면이 표시됩니다. 최종 화면을 표시한 후에는 이전으로 돌아갈 수 없습니다.<br>
-    최종 화면을 스크린 캡처하여 총괄계 DM으로 보내 주시면 조사 완료 처리됩니다.</p>
+    메인 화면에서 '조사 종료→조사 마치기' 를 클릭하면 조사 결과를 알려 주는 화면이 표시됩니다. 최종 화면을 표시한 후에는 이전으로 돌아갈 수 없습니다.<br>
+    별도의 조사 완료 DM은 필요치 않습니다.</p>
     <br>
     <button class="nav-button" onclick="goBack()">나가기</button>
 </div>
 
   <!-- 레포트 주의사항 -->
   <div id="report" class="hidden">
-    <p>모든 조사를 마치고 최종 리포트를 작성합니다. 진행할 시 이전 단계로 되돌아갈 수 없습니다.<br>조사를 마칠까요?</p>
+    <p>모든 조사를 마치고 증거 요약 리포트를 작성합니다. 진행할 시 이전 단계로 되돌아갈 수 없습니다.<br>조사를 마칠까요?</p>
     <button onclick="loadFinalReport()">조사를 마친다</button><br>
     <button class="nav-button" onclick="goBack()">취소</button>
   </div>
@@ -386,14 +386,14 @@
   
   <!-- 스타팅 포인트 -->  
   <div id="starting-point" class="hidden">
-    <p><span style="font-weight: bold;">[건물 입구]</span><br><br>거대한 저택의 현관 앞.<br>현관과 벽, 창문과 지붕에 이르기까지 모든 부분이 섬세하게 꾸며진 오래된 건물의 모습이 눈에 들어온다.<br>붉은색 지붕 위를 새하얀 눈이 덮고 있다.<br>벽돌 사이로 겹겹이 쌓인 시간의 무게가 느껴지는 것 같은 장소…<br>이 현관을 기점 삼아 건물 안으로 들어가거나, 다른 시설물을 둘러보고 돌아올 수 있을 것 같다.</p>    
+    <p><span style="font-weight: bold;">[건물 입구]</span><br><br>거대한 저택의 현관 앞.<br>현관과 벽, 창문과 지붕에 이르기까지 모든 부분이 섬세하게 꾸며진 오래된 건물의 모습이 눈에 들어온다.<br>눈 덮인 지붕 아래로 핏빛 페인트가 엿보인다.<br>벽돌 사이로 겹겹이 쌓인 시간의 무게가 온몸을 옥죄는 것 같다…<br>이 현관을 기점 삼아 건물 안으로 들어가거나, 다른 시설물을 둘러보고 돌아올 수 있다.</p>    
     <button onclick="goToWithSound('inside','zzapwalk_inside.mp3')">건물 안으로 들어간다</button><br>
     <button onclick="goToWithSound('outside','zzapwalk_outside.mp3')">건물 밖으로 나간다</button>
   </div>
 
   <!-- 내부 1층 --> 
   <div id="inside" class="hidden">
-    <p><span style="font-weight: bold;">[건물 1층]</span><br><br>원목으로 된 바닥이 아늑한 느낌을 주는 건물 1층.<br>정면에는 상당히 넓은 <span style="color: #DA0202;">로비</span>가 보이고, 로비 뒤편에는 구식 <span style="color: #DA0202;">엘리베이터</span>가 배치되어 있다.<br>복도를 빙 두르듯 <span style="color: #DA0202;">내빈용 객실</span>이 마련된 것도 보인다.<br>로비를 지나쳐 안쪽으로 들어가면 <span style="color: #DA0202;">레스토랑</span>과 <span style="color: #DA0202;">카페</span>, 그리고 <span style="color: #DA0202;">응접실</span>로 이어지는 듯하다.</p>
+    <p><span style="font-weight: bold;">[건물 1층]</span><br><br>원목으로 된 바닥이 깔린 건물 1층.<br>정면에는 상당히 넓은 <span style="color: #632424;">로비</span>가 보이고, 로비 뒤편에는 구식 <span style="color: #632424;">엘리베이터</span>가 배치되어 있다.<br>복도를 빙 두르듯 <span style="color: #632424;">내빈용 객실</span>이 마련된 것도 보인다.<br>로비를 지나쳐 안쪽으로 들어가면 <span style="color: #632424;">레스토랑</span>과 <span style="color: #632424;">카페</span>, 그리고 <span style="color: #632424;">응접실</span>로 이어지는 듯하다.</p>
     <button onclick="goTo('lobby')">로비</button>
     <button onclick="goTo('elevator')">엘리베이터</button>
     <button onclick="goTo('guest-suite')">내빈용 객실</button><br>
@@ -405,67 +405,38 @@
 
   <!-- 내빈용 객실 --> 
 <div id="guest-suite" class="hidden">
-<p><span style="font-weight: bold;">[내빈용 객실]</span><br><br>이곳을 찾아온 초세계급들이 편하게 쉴 수 있도록 준비된 개인실이다.<br>침대, 책상, 옷장, 욕실, 화장실이 딸려 있다.<br>배치된 것이 전부 원목 가구여서인지, 마치 눈 오는 날의 산장에 들어온 기분이 든다.</p>
+<p><span style="font-weight: bold;">[내빈용 객실]</span><br><br>이곳을 찾아온 초세계급들을 위해 준비된 개인실. 문 앞에는 방 주인의 이름을 적은 명패가 붙어 있다.</p>
+      <button onclick="goTo('suite1')">개인실을 조사한다</button>
 <button class="nav-button" onclick="goTo('inside')">나가기</button>
 </div>
+
+
+    <!-- 내빈용 객실 --> 
+    <div id="suite1" class="hidden">
+    <p><span style="font-weight: bold;">[내빈용 객실]/[개인실]</span><br><br>누구의 개인실을 조사할까? 정확한 풀네임으로 입력하자.</p>
+<input type="text" id="secret-code-input">
+<p id="secret-code-result"></p>
+<button id="secret-code-button" onclick="checkSecretCode()">확인</button><br>
+<button class="nav-button" onclick="goTo('guest-suite')">나가기</button>
+ </div>
+
+  
     <!-- 로비 --> 
     <div id="lobby" class="hidden">
-    <p><span style="font-weight: bold;">[로비]</span><br><br>원목 인테리어와 조화를 이루는 널찍한 로비.<br> <span style="color: #DA0202;">소파</span>와 <span style="color: #DA0202;">벽난로</span>가 비치된 대기 공간으로, 스무 명 정도는 충분히 수용할 수 있을 정도로 넓어 보인다.</p>
-    <button onclick="goTo('sofa')">소파</button>
+    <p><span style="font-weight: bold;">[로비]</span><br><br>넓은 로비. 검은 창이 내리꽂혔던 흔적이 남아 있다.<br>소파와 <span style="color: #632424;">벽난로</span>가 비치된 대기 공간은 스무 명 정도를 수용할 수 있을 정도로 넓다.</p>
     <button onclick="goTo('fireplace')">벽난로</button><br>
     <button class="nav-button" onclick="goTo('inside')">나가기</button>
   </div>
-
-    <!-- 로비:소파--> 
-    <div id="sofa" class="hidden">
-    <p><span style="font-weight: bold;">[로비]<br>[소파]</span><br><br>갈색 천으로 덮인 푹신해 보이는 소파.<br>벽난로가 타오르는 소리를 들으며 휴식을 취할 수 있을 것 같다.</p>
-    <button id="sit" onclick="goTodel('sofa1', 'sit')">앉는다</button><br>
-    <button class="nav-button" onclick="goTo('lobby')">나가기</button>
- </div>
-
-      <!-- 로비:소파에 앉기 --> 
-    <div id="sofa1" class="hidden">
-    <p><span style="font-weight: bold;">[로비]<br>[소파]</span><br><br>소파에 앉아 있으니 벽을 장식한 오래된 그림들이 눈에 들어온다.<br>하나같이 멋들어지게 세공된 액자 안에 들어 있지만, 그림의 분위기나 화풍은 제각각이다.<br><br>가장 마음에 드는 그림을 하나 찾아볼까?</p>
-    <button onclick="goTo('sofa1-1')">섬세한 묘사의 정물화</button><br>
-    <button onclick="goTo('sofa1-2')">과감한 터치의 추상화</button><br>
-    <button onclick="goTo('sofa1-3')">그림은 모르겠고 졸음이 몰려온다...</button>
- </div>
-
-    <!-- 로비:소파 1-1 --> 
-    <div id="sofa1-1" class="hidden">
-    <p><span style="font-weight: bold;">[로비]<br>[소파]</span><br><br>
-섬세한 터치의 정물화가 눈에 띈다. 바구니 안에 가지런히 담긴 과일들을 묘사한 그림이다.<br>계속 보다 보니 배가 고파지는 것 같기도...<br>레스토랑이라도 가 볼까?</p>
-    <button class="nav-button" onclick="goTo('lobby')">나가기</button>
- </div>
-
-      <!-- 로비:소파 1-2 --> 
-    <div id="sofa1-2" class="hidden">
-    <p><span style="font-weight: bold;">[로비]<br>[소파]</span><br><br>추상화는 벽 아래쪽에 걸려 있다.<br>예술혼이 느껴지는 펜 터치가 매력적이다...<br>어라? 자세히 보니 액자 위에서 무언가 반짝거리고 있다. 코인이다!<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
-    <button class="nav-button" onclick="goTo('lobby')">나가기</button>
- </div>
-
-      <!-- 로비:소파 1-3 --> 
-    <div id="sofa1-3" class="hidden">
-    <p><span style="font-weight: bold;">[로비]<br>[소파]</span><br><br>그림은 모르겠고, 따뜻한 곳에 앉아 있으니 졸음이 쏟아진다...<br>잠깐 꾸벅 졸고 말았다.<br>잠도 깰 겸, 바깥 구경이라도 다녀올까?</p>
-    <button class="nav-button" onclick="goTo('lobby')">나가기</button>
- </div>
-
+  
       <!-- 로비:벽난로 --> 
     <div id="fireplace" class="hidden">
-    <p><span style="font-weight: bold;">[로비]<br>[벽난로]</span><br><br>로비 벽 한쪽을 메우다시피 할 정도로 큰 벽난로.<br>가까이 가자 뜨거운 열기가 느껴진다.<br>벽난로 안에서 장작이 부지런히 타오르는 것이 보인다.</p>
-    <button id="firebtn" onclick="makefire('firebtn')">장작을 더 넣는다</button><br>
-    <button class="nav-button" onclick="goTo('lobby')">나가기</button>
- </div>
-
-      <!-- 로비:벽난로1 --> 
-    <div id="fireplace1" class="hidden">
-    <p><span style="font-weight: bold;">[로비]<br>[벽난로]</span><br><br>장작을 넣자 불길이 한층 거세졌다.<br>화롯집게로 몇 번 뒤적이자 새 장작이 타는 소리가 기분 좋게 들려온다...<br>어라? 화롯집게가 놓여 있던 곳에서 코인 하나를 발견했다.<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
+    <p><span style="font-weight: bold;">[로비]<br>[벽난로]</span><br><br>로비 벽 한쪽을 메우다시피 할 정도로 큰 벽난로.<br>타오르던 불이 온데간데없이 사라져 있어 로비에는 싸늘한 냉기가 흐른다.</p>
     <button class="nav-button" onclick="goTo('lobby')">나가기</button>
  </div>
 
 <!-- 응접실 --> 
 <div id="guestroom" class="hidden">
-<p><span style="font-weight: bold;">[응접실]</span><br><br>주위의 방해를 받지 않고 조용히 대화를 나눌 수 있는 응접실. 목제 <span style="color: #DA0202;">테이블</span>을 사이에 두고 <span style="color: #DA0202;">의자</span> 두 개가 놓여 있다.<br>방에는 큰 창문이 나 있어 바깥 풍경이 내다보인다. 눈이 끊임없이 내리는 중이다…</p>
+<p><span style="font-weight: bold;">[응접실]</span><br><br>주위의 방해를 받지 않고 조용히 대화를 나눌 수 있는 응접실. 목제 <span style="color: #632424;">테이블</span>을 사이에 두고 <span style="color: #632424;">의자</span> 두 개가 놓여 있다.<br>방에는 큰 창문이 나 있어 바깥 풍경이 내다보인다. 저택을 둘러싼 것은 음산한 겨울 숲이다.</p>
 <button onclick="goTo('guestroom1')">의자에 앉아 본다</button><br>
 <button onclick="goTo('guestroom2')">테이블을 살펴본다</button><br>
 <button class="nav-button" onclick="goTo('inside')">나가기</button>
@@ -473,275 +444,68 @@
 
 <!-- 응접실:의자 --> 
 <div id="guestroom1" class="hidden">
-<p><span style="font-weight: bold;">[응접실]<br>[의자]</span><br><br>의자에 앉자 창문을 마주보는 모양새가 되었다.<br>응접실이라고는 해도, 마주앉아 상담할 사람이 없는데...<br>그렇게 생각하고 있으면, 허공에서 목소리가 들려온다.<br><br><em>"저택 내부는 잘 둘러보고 계신가요?<br>이 산지는 넓으니, 길을 잃지 않도록 조심하시기 바랍니다."</em></p>
-<button onclick="goTo('notary')">공증인과 대화한다</button><br>
+<p><span style="font-weight: bold;">[응접실]<br>[의자]</span><br><br>의자에 앉아도 공증인의 목소리는 들리지 않는다.<br>혼자 힘으로 조사해 보라는 뜻일까...</p>
 <button class="nav-button" onclick="goTo('guestroom')">나가기</button>
 </div>
 
-  <!-- 응접실:의자:notary --> 
-<div id="notary" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br>스피커를 통해 흘러나오는 목소리는 무척 차분하다.<br><em>"제가 도와 드릴 일이 있다면 편히 말씀하십시오. 물론 가벼운 잡담도 환영입니다."</em></p>
-<button id="nota1" onclick="goTodel('notary1', 'nota1')">이 저택에 대해서</button><br>
-<button id="nota2" onclick="goTodel('notary2', 'nota2')">초세계급 기록자 델에 대해서</button><br>
-<button id="nota3" onclick="goTodel('notary3', 'nota3')">공증인에 대해서</button><br>
-<button onclick="goTo('notary4')">뭔가 재미있는 이야기는 없는지 묻는다</button><br>
-<button class="nav-button" onclick="goTo('guestroom1')">대화를 끝낸다</button>
-</div>
-
-<!-- 응접실:의자:공증인:이 저택에 대해서 --> 
-<div id="notary1" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"이 저택은 미래기관에서 여러 목적으로 사용해 온 부지로, 이곳에 오면서 보셨을 인근의 산지 전체가 미래기관의 소유입니다.<br>주변의 방해를 받지 않을 수 있는 공간인 만큼, 생전 델 님께서도 자주 찾으셨습니다."</em></p>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
-</div>
-
-<!-- 응접실:의자:공증인:델에 대해서 --> 
-<div id="notary2" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"성실하고 다정하신 분이셨습니다.<br>이곳에 방문해 주신 초세계급 여러분 중 몇몇은 그분의 모습을 알고 계시겠지만, 바쁜 업무 중에도 미소를 잃는 일이 없으셨죠."</em></p>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
-</div>
-
-<!-- 응접실:의자:공증인:공증인에 대해서 --> 
-<div id="notary3" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"저는 델 님의 유언 및 유증에 관해 안내드릴 공증인 AI입니다.<br>여러분께서 머무는 동안 편히 지내실 수 있도록 통번역과 안내도 두루 담당하고 있습니다."</em></p>
-<button onclick="goTo('notary3-1')">공증인은 어떤 것을 좋아하는지 묻는다</button><br>
-<button onclick="goTo('notary3-2')">공증인의 목소리를 칭찬한다</button><br>
-<button onclick="goTo('notary3-3')">여기저기서 갑자기 말 걸지 말라고 핀잔을 준다</button><br>
-</div>
-
-<!-- 응접실:의자:공증인:호불호 --> 
-<div id="notary3-1" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"저는 AI 에이전트에 불과하므로 특별한 호불호가 없습니다. 하지만 칭찬은 AI도 춤추게 한다는 말이 있지요. …하하, 농담입니다."</em></p>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
-</div>
-
-<!-- 응접실:의자:공증인:칭찬 --> 
-<div id="notary3-2" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br>기뻐하는 듯한 공증인의 목소리가 들린다.<br><br><em>"영광입니다. 제 목소리를 프로그래밍해 주신 분께서 훌륭한 취향을 가지고 계셨던 모양이지요. 물론 칭찬해 주셔도 제가 드릴 수 있는 것은 없습니다만…"</em><br><br>문득 테이블을 내려다보니 코인 하나가 빛나고 있다. 어라, 언제부터 있었던 거지?<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
-</div>
-
-<!-- 응접실:의자:공증인:핀잔 --> 
-<div id="notary3-3" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"불편을 드렸다면 죄송합니다. 확실히, 여러분의 편의를 보장하기 위해 곳곳에 제 목소리를 송출하는 스피커가 설치되어 있습니다만…"</em><br><br>공증인은 풀이 죽은 눈치다.<br><br><em>"이 저택에 많은 분들이 방문하시는 것은 오랜만인지라, 저도 모르게 말을 걸고 말았나 봅니다."</em></p>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
-</div>
-
-<!-- 응접실:의자:공증인:퀴즈 --> 
-<div id="notary4" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"재미있는 이야기 말씀이십니까? 그렇다면 퀴즈를 하나 내 드리겠습니다."</em><br><br>공증인의 목소리가 이어진다.<br><br><em>"2026년 미래기관 디저트 공모전 1위를 수상한 메뉴는 무엇일까요?"</em></p>
-<input type="text" id="secret-code-input">
-<div id="codebox">
-<button onclick="checkSecretCode()">확인</button>
-</div>
-<p id="secret-code-result"></p>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
-</div>
-
-  <!-- 응접실:의자:공증인:퀴즈 정답 --> 
-<div id="notary5" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"정답입니다. 이곳저곳 꼼꼼히 둘러보고 오신 모양이군요. 카페는 마음에 드셨나요?"</em><br><br>공증인은 즐거워하는 것 같다.<br><br><em>"약소하지만, 퀴즈를 맞히셨으니 경품을 드리겠습니다."</em><br><br>그 말과 함께 허공에서 코인 2개가 떨어졌다.<br><br><span style="font-weight: bold;">2코인을 획득했다.</span></p>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
-</div>
-  
 <!-- 응접실:테이블 --> 
 <div id="guestroom2" class="hidden">
-<p><span style="font-weight: bold;">[응접실]<br>[테이블]</span><br><br>무거워 보이는 테이블. 손으로 더듬어 보자 나뭇결이 느껴진다.<br>테이블 한쪽에는 책 몇 권이 놓인 한 단짜리 <span style="color: #DA0202;">책꽂이</span>가 배치되어 있다.<br>테이블 아래쪽을 보자 작은 <span style="color: #DA0202;">금고</span>가 눈에 들어온다.</p>
+<p><span style="font-weight: bold;">[응접실]<br>[테이블]</span><br><br>무거워 보이는 테이블. 손으로 더듬어 보자 나뭇결이 느껴진다.<br>테이블 한쪽에는 책 몇 권이 놓인 한 단짜리 <span style="color: #632424;">책꽂이</span>가 배치되어 있다.</p>
 <button onclick="goTo('bookshelf')">책꽂이</button>
-<button onclick="goTo('gumgolocked')">금고</button><br>
 <button class="nav-button" onclick="goTo('guestroom')">나가기</button>
-</div>
-
-<!-- 응접실 금고 -->
-<div id="gumgolocked" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[테이블]<br>[금고]</span><br><br>비밀번호가 걸려 있는데... 풀 수는 없는 걸까?</p>
-<input type="text" id="gumgo-code-input">
-<button id="gumgo-confirm-button" onclick="checkGumgoCode()">확인</button>
-<p id="gumgo-code-result"></p>
-<button class="nav-button" onclick="goTo('guestroom2')">나가기</button>
-</div>
-
-<!-- 응접실 금고 --> 
-<div id="gumgo" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[테이블]<br>[금고]</span><br><br>비밀번호를 입력하자... 금고가 열렸다!<br>안에는 종이 한 장이 들어 있다.<br><br><em>-친구 신청서-<br>_____는 ____와 친목을 쌓을 의사가 있음을 기록합니다.</em><br><br>서명란까지 있다... 이런 걸 쓸 일이 있을까?</p>
-<button class="nav-button" onclick="goTo('guestroom2')">나가기</button>
 </div>
 
 <!-- 응접실:테이블:책꽂이 --> 
 <div id="bookshelf" class="hidden">
 <p><span style="font-weight: bold;">[응접실]/[테이블]<br>[책꽂이]</span><br><br>
-책의 종류는 많지 않다. 미래기관이나 초세계급에 대한 책자가 대부분이다.<br>살짝 살펴볼까?</p>
-<button onclick="goToWithSound('book1','zzapbook.mp3')">《저택 안내서》</button><br>
+두 권의 책이 꽂혀 있다.</p>
+<button onclick="goToWithSound('book1','zzapbook.mp3')">《초세계급 기록자의 유증에 관하여》</button><br>
 <button onclick="goToWithSound('book2','zzapbook.mp3')">《궁금해요! 초세계급 A to Z》</button><br>
-<button onclick="goToWithSound('book3','zzapbook.mp3')">《미래기관 연감》</button><br>
 <button class="nav-button" onclick="goTo('guestroom2')">나가기</button>
 </div>
 
 <!-- 응접실:테이블:책1 --> 
 <div id="book1" class="hidden">
 <p><span style="font-weight: bold;">[응접실]/[테이블]<br>[책꽂이]</span><br><br>
-회색 표지의 책.<br><br>저택의 구조도와 더불어 근처 시설의 약도가 그려져 있다. 다양한 정보도 적혀 있는 듯하다.<br><br>
-‘이 산지와 저택은 미래기관의 소유로, 위치와 상세는 외부에 공개되지 않았습니다.’<br>…<br>
-‘겨울은 특히 숲이 아름다운 계절입니다. 잠시 숨을 돌리고 싶으실 때에는 침엽수림 산책을 추천드립니다.’<br>…<br>
-‘날씨가 좋은 날에는 아름다운 밤하늘을 볼 수 있습니다. 천문대의 망원경을 사용해 보세요.’ ... 등등.</p>
+검은색 표지의 책.<br>내용은...<br><br>
+하나, 이 자리의 초세계급 재능인 전원은 유증의 후보자로서 타 후보자의 살해 또는 살해 사건 조사에 성실하게 참여한다.<br>
+하나, 살해당한 피해자가 발견되면 후보자들은 살인을 저지른 '검정'을 수사한 뒤 재판을 행한다.<br>
+하나, 재판으로 올바른 검정을 검거한다면, 검정의 후보자 자격을 박탈한다.<br>
+하나, 재판으로 올바른 검정을 검거하지 못한다면, 검정이 아닌 후보자들에게 불이익을 가한다.<br>
+하나, 수증자가 결정되거나 후보자가 한 명만 남으면 추도식을 종료한다.<br>
+하나, 공증인 AI는 원활한 유언 집행에 불복하는 후보자에게 임의의 처벌을 내릴 수 있다.<br></p>
 <button class="nav-button" onclick="goTo('bookshelf')">나가기</button>
 </div>
 
 <!-- 응접실:테이블:책2 --> 
  <div id="book2" class="hidden">
 <p><span style="font-weight: bold;">[응접실]/[테이블]<br>[책꽂이]</span><br><br>
-붉은색 가죽 장정의 책.<br><br>초세계급으로 선발된 인원들에 대한 소개를 담고 있다.<br><br>평균 신장은 173.389cm, 평균 몸무게는 64.389kg, 2026년 기준 평균 연령은 만 27.4세…<br>…<br>이 기록에도 델의 손길이 닿은 걸까?</p>
+붉은색 가죽 장정의 책.<br>내지를 새로 인쇄했는지 종이의 질감이 빳빳하다.<br>초세계급으로 선발된 인원들에 대한 소개 중에서 라토의 이야기도 찾을 수 있다.<br><br>
+2006년 출생.<br>2025년 이전 기록 확인 불가.<br>2025년 초세계급 조각가로 임명.<br><span style="font-weight: bold;">2026년 사망.</span></p>
 <button class="nav-button" onclick="goTo('bookshelf')">나가기</button>
 </div>
 
-<!-- 응접실:테이블:책3 --> 
- <div id="book3" class="hidden">
-<p><span style="font-weight: bold;">[응접실]/[테이블]<br>[책꽂이]</span><br><br>
-두꺼운 회색 표지의 책.<br><br>미래기관의 설립 과정과 활동 기록을 정리했다.<br><br>미래기관이 설립된 연도는 2000년, 올해는 설립 26년째...<br>미래기관은 세상을 더 나은 곳으로 만들기 위해 다방면으로 기여해 왔다.<br>모두가 기억하는 성과도, 사람들의 기억 속에서는 흐려진 소소한 실적도...<br>전부 우리가 만들어 온 것이다.</p>
-    <button class="nav-button" onclick="goTo('bookshelf')">나가기</button>
- </div>
+<!-- 로비:엘리베이터 --> 
+<div id="elevator" class="hidden">
+<p><span style="font-weight: bold;">[엘리베이터]</span><br><br>영화에서나 볼 법한 구식 엘리베이터.<br>조명이 완전히 꺼져 있다. 어디로도 이동할 수 없다.</p>
+<button class="nav-button" onclick="goTo('inside')">나가기</button>
+</div>      
 
-    <!-- 로비:엘리베이터 --> 
-    <div id="elevator" class="hidden">
-    <p><span style="font-weight: bold;">[엘리베이터]</span><br><br>영화에서나 볼 법한 구식 엘리베이터.<br>LED 패널 대신 각 층의 숫자가 새겨진 버튼이 달려 있다.<br>엘리베이터 문은 수동 개폐식이다.</p>
-    <button onclick="goTo('elevator1')">탑승한다</button><br>
-    <button class="nav-button" onclick="goTo('inside')">나가기</button>
- </div>      
-  
-      <!-- 로비:엘리베이터:탑승 --> 
-    <div id="elevator1" class="hidden">
-    <p><span style="font-weight: bold;">[엘리베이터]</span><br><br>지금은 정비 중인지, 버튼을 눌러도 움직이는 것 같지는 않다.<br>위층에는 어떤 시설이 있으려나?</p>
-    <button class="nav-button" onclick="goTo('inside')">나가기</button>
- </div>     
-  
   <!-- 레스토랑 --> 
 <div id="restaurant" class="hidden">
-<p><span style="font-weight: bold;">[레스토랑]</span><br><br>식사를 할 수 있는 널찍한 공간. 아늑하고 따뜻한 분위기로 꾸며져 있다.<br><span style="color: #DA0202;">카운터</span>에서 주문을 하면 조리 로봇이 요리를 해 주는 시스템인 것 같다.<br><span style="color: #DA0202;">다인 테이블</span>과 <span style="color: #DA0202;">1인용 테이블</span>이 있어 편한 자리를 고를 수 있다.</p>
-    <button onclick="goTo('rescounter')">카운터</button><br>
-    <button id="mtt" onclick="goTodel('multitable', 'mtt')">다인용 테이블에 앉는다</button>
-    <button onclick="goTo('solotable')">1인용 테이블에 앉는다</button><br>
+<p><span style="font-weight: bold;">[레스토랑]</span><br><br>식사를 할 수 있는 공간.<br>지금은 완전히 비어 있고, 정적만이 자리를 채우고 있다.</p>
     <button class="nav-button" onclick="goTo('inside')">나가기</button>
   </div>
-
-<!-- 레스토랑 다인용 테이블--> 
-<div id="multitable" class="hidden">
-<p><span style="font-weight: bold;">[레스토랑]/[다인용 테이블]</span><br><br>여러 명이 함께 앉을 수 있는 테이블.<br>한솥밥을 먹는다는 말이 괜히 있는 게 아니다.<br>이곳에서 함께 식사하며 친목을 다져 보자!</p>
-    <button onclick="goTo('multitable1')">좋아, 모두와 친구가 되어 보자!</button><br>
-    <button onclick="goTo('multitable2')">굳이 친목을 다질 필요까지는...</button><br>
-  </div>
-
-<!-- 레스토랑 다인용 테이블 - 친구 --> 
-<div id="multitable1" class="hidden">
-<p><span style="font-weight: bold;">[레스토랑]/[다인용 테이블]</span><br><br>여기서 만나게 된 것도 인연이니, 모두와 친하게 지낼 수 있도록 노력하자!<br>...그렇게 다짐하고 나니 기분이 좋아졌다.<br>친구 17명 사귀기 정도쯤이야, 생각보다 간단할지도?</p>
-    <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
-  </div>
-
-<!-- 레스토랑 다인용 테이블 - 친구X --> 
-<div id="multitable2" class="hidden">
-<p><span style="font-weight: bold;">[레스토랑]/[다인용 테이블]</span><br><br>여기 온 목적은 어디까지나 추도식이니, 굳이 친목을 다질 필요까지는 없을 것이다...<br>그렇게 생각하며 다인용 테이블에서 멀어지자, 어딘가에서 공증인의 목소리가 들려왔다.<br><br><em>"이해합니다. 이렇게 개방된 공간에서 많은 사람과 친해지는 것은 부담스러울 수 있죠.<br>그럴 때에는 응접실 금고에 배치된 '친구 신청서'를 사용해 보시는 것은 어떨까요?<br>특별히 알려드리자면, 비밀번호는 7979입니다."</em><br><br>...공증인에게 부탁하지도 않은 조언을 듣고 말았다...</p>
-    <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
-  </div>
-
-<!-- 레스토랑 1인용 테이블--> 
-<div id="solotable" class="hidden">
-<p><span style="font-weight: bold;">[레스토랑]/[1인용 테이블]</span><br><br>조용히 식사를 즐길 수 있는 1인용 테이블.<br>다른 좌석과 조금 떨어져 있어 조용할 것 같다.<br>혼자 시간을 보내고 싶을 때는 이 테이블을 사용하자.</p>
-  <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
-  </div>
-
-<!-- 레스토랑 카운터--> 
-<div id="rescounter" class="hidden">
-<p><span style="font-weight: bold;">[레스토랑]/[카운터]</span><br><br>카운터 메뉴판에는 다양한 문화권과 취향을 고려한 듯, 폭넓은 종류의 메뉴가 적혀 있다.<br>매일 바뀌는 '오늘의 추천 메뉴'도 확인할 수 있다.<br>오늘의 추천 메뉴는 야채편백찜과 뵈프 부르기뇽.<br>원하는 음식을 <span style="color: #DA0202;">주문</span>해 보자.<br>그리고… '<span style="color: #DA0202;">랜덤 푸드 공모전</span>'이라고 적힌 투표함? 이건 뭘까?</p>
-    <button onclick="goTo('order')">음식을 주문한다</button><br>
-    <button onclick="goTo('rdfdgmz')">랜덤 푸드 공모전</button><br>
-    <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
-  </div>
-
-    <!-- 레스토랑 주문 -->
-  <div id="order" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[카운터]</span><br><br>
-  원하는 메뉴를 주문하거나 랜덤 푸드 디스펜서를 이용해 보자. <br>랜덤 디스펜서를 사용하면 소량의 맛보기 메뉴를 무작위로 먹어 볼 수 있다고 한다.<br>디스펜서 사용은 1일 3회 제한이 있는 모양이지만...</p>
-  <button onclick="selectDrink('vegi')">야채편백찜</button>
-  <button onclick="selectDrink('beef')">뵈프 부르기뇽</button>
-  <button onclick="selectRandomDrink()">랜덤</button>
-  <p id="drink-result" style="margin-top: 2em; font-weight: bold;"></p>
-  <button class="nav-button" onclick="goTo('rescounter')">나가기</button>
-</div>
-
-<!-- 레스토랑 공모--> 
-<div id="rdfdgmz" class="hidden">
-<p><span style="font-weight: bold;">[레스토랑]/[카운터]</span><br><br>"랜덤 푸드 공모전. 당신이 원하는 음식의 이름을 적어서 제출하면 검토 후 랜덤 푸드 디스펜서에 출시될지도...<br>초세계급 여러분의 많은 참여 바랍니다!"<br>라고 쓰인 투표함이다. 한 사람당 최대 2번 공모 용지를 넣어 응모 가능한 모양이다.<br><br>메뉴 이름을 적어 볼까?</p>
-     <input type="text" id="gongmo">
-  <div id="gongmobox" style="display: block; margin-top: 1em;">
-  <button onclick="addgongmo()">공모 용지 넣기</button>
-  </div>
-    <p id="gongmo-result"></p>
-  <button class="nav-button" onclick="goTo('rescounter')">나가기</button>
-</div>
 
   <!-- 카페 --> 
 <div id="cafe" class="hidden">
-<p><span style="font-weight: bold;">[카페]</span><br><br>레스토랑 바로 옆에 있는 카페. 식사를 한 후 가볍게 들를 수 있는 공간이다.<br>향긋한 빵 냄새와 고소한 커피 냄새가 코끝을 간질인다.<br>카운터 근처에는 잘 갖춰진 소규모 <span style="color: #DA0202;">베이커리</span>가 있고, 유리 <span style="color: #DA0202;">진열장</span> 너머로 다양한 디저트류도 보인다.<br>카페 뒤쪽 벽에는 <span style="color: #DA0202;">TV</span>가 걸려 있고, 내부에는 테이블석이 골고루 배치되어 있다.<br>공부를 하거나 책을 읽을 수 있는 <span style="color: #DA0202;">칸막이 좌석</span>도 눈에 띈다.</p>
-<button onclick="goTo('bakery')">베이커리</button>
-<button onclick="goTo('showcase')">진열장</button>
-<button onclick="goTo('cafe-tv')">TV</button><br>
-<button id="studyseat" onclick="goTodel('cubicle', 'studyseat')">칸막이 좌석</button><br>
+<p><span style="font-weight: bold;">[카페]</span><br><br>베이커리와 디저트 진열장이 있는 카페.<br>지금은 조명이 꺼져 있고, 평소의 따뜻한 분위기는 찾을 수 없다.</p>
 <button class="nav-button" onclick="goTo('inside')">나가기</button>
 </div>
-
-<!-- 카페:베이커리 --> 
-<div id="bakery" class="hidden">
-<p><span style="font-weight: bold;">[카페]/[베이커리]</span><br><br>빵이 가득 진열된 베이커리. 원하는 만큼 마음껏 먹어도 될 것 같다.<br>일정 시각마다 새로 구운 빵이 나오는 모양이다.<br>매일 아침 7시에 수량 한정으로 진열되는 갓 구운 우유 식빵을 추천하는 포스터가 걸려 있다.<br>먹으려면 꽤 일찍 일어나야겠는데...</p>
-<button class="nav-button" onclick="goTo('cafe')">나가기</button>
-</div>
-
-<!-- 카페:진열장 --> 
-<div id="showcase" class="hidden">
-<p><span style="font-weight: bold;">[카페]/[진열장]</span><br><br>케이크, 푸딩, 떡 등등... 냉장이 필요한 디저트류를 보관하는 진열장이다.<br>진열장 규모가 크지는 않지만, 그래도 상당히 다양한 종류의 디저트를 제공하고 있다.<br>진열장에 없는 디저트도 요청하면 최대한 만들어 준다는 것 같다.<br>그런데 진열장 맨 위의 이 디저트는 뭐지? 처음 보는 것 같은데...</p>
-<button onclick="goTo('showcase1')">자세히 본다</button><br>
-<button class="nav-button" onclick="goTo('cafe')">나가기</button>
-</div>
-
-<!-- 카페:진열장:디저트 --> 
-<div id="showcase1" class="hidden">
-<p><span style="font-weight: bold;">[카페]/[진열장]</span><br><br>처음 보는 디저트를 관찰해 보니 조그맣게 설명이 쓰인 라벨이 붙어 있다.<br>'2026년 미래기관 디저트 공모전 1위 수상작'...?<br>그 아래에는 디저트의 이름으로 추정되는 긴 제목이 쓰여 있다.<br><br>&lt;우유에 말아먹는 두바이 쫀득 그릭요거트 우베 찹쌀 양쯔깐루 머랭롤&gt;이라고 한다.</p>
-<button class="nav-button" onclick="goTo('cafe')">나가기</button>
-</div>
-
-<!-- 카페:TV --> 
-<div id="cafe-tv" class="hidden">
-<p><span style="font-weight: bold;">[카페]/[TV]</span><br><br>TV 화면에서는 국제 뉴스가 방송되고 있다.<br>소리는 꺼져 있지만 자막으로 내용을 알 수 있다.<br>이런 깊은 산속에서도 바깥과 통신이 이어지는 걸까?</p>
-<button class="nav-button" onclick="goTo('cafe')">나가기</button>
-</div>
-
-<!-- 카페:칸막이 좌석 --> 
-<div id="cubicle" class="hidden">
-<p><span style="font-weight: bold;">[카페]/[칸막이 좌석]</span><br><br>집중하기 좋은 칸막이 좌석. 커다란 책을 펼쳐도 충분할 만큼 공간이 넓다.<br>심지어 콘센트와 충전기까지 달려 있어 사무 작업을 하기에도 딱 좋을 것 같다.<br>책상 위에는 WIFI 비밀번호까지 적혀 있다.<br>필요하다면 카페 카운터에서 공용 노트북을 대여할 수도 있다는 것 같다.</p>
-<button onclick="goTo('kanmag1')">책을 꺼내 집중해서 공부해 본다</button><br>
-<button onclick="goTo('kanmag2')">사무 작업을 한다</button><br>
-<button onclick="goTo('kanmag3')">노트북으로 온라인 게임을 한다</button><br>
-</div>
-
-<!-- 카페:칸막이 좌석:공부 --> 
-<div id="kanmag1" class="hidden">
-<p><span style="font-weight: bold;">[카페]/[칸막이 좌석]</span><br><br>책을 펼치고 집중해서 글을 읽기 시작했다.<br>...<br>...<br>달달한 빵 냄새에 홀려 집중력이 흐트러지기 시작했다.<br>정신을 차려 보니 갓 나온 머핀 하나가 손에 들려 있다... 이럴 수가!<br><br><span style="font-weight: bold;">따끈따끈한 머핀을 획득했다. 누군가에게 선물할 시 호감도 +1.</span></p>
-<button class="nav-button" onclick="goTo('cafe')">나가기</button>
-</div>
-
-<!-- 카페:칸막이 좌석:사무 작업 --> 
-<div id="kanmag2" class="hidden">
-<p><span style="font-weight: bold;">[카페]/[칸막이 좌석]</span><br><br>노트북을 펼쳐 작업을 시작했다.<br>카페에서 일을 하니 집중이 더 잘 되는 것 같기도 하고...<br>...<br>...<br>집중하는 모습을 본 서빙 로봇이 아메리카노 한 잔을 가져다 주었다.<br>그런데 이 아메리카노, 색깔이 수상하게 진한 것 같은데...?<br><br><span style="font-weight: bold;">5샷 아메리카노를 획득했다. 누군가에게 선물할 시 호감도 +2 또는 -2 (랜덤).</span></p>
-<button class="nav-button" onclick="goTo('cafe')">나가기</button>
-</div>
-
-<!-- 카페:칸막이 좌석:온라인 게임 --> 
-<div id="kanmag3" class="hidden">
-<p><span style="font-weight: bold;">[카페]/[칸막이 좌석]</span><br><br>노트북을 펼쳐 온라인 게임을 시작했다.<br>평소보다 집중이 잘 되는 것 같다!<br>...<br>...<br>온라인 서바이벌 게임에서 1위를 차지했다!<br>지켜보고 있던 서빙 로봇이 1코인을 가져다 주었다. 감탄이라도 한 걸까?<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
-<button class="nav-button" onclick="goTo('cafe')">나가기</button>
-</div>
- 
   
     <!-- 바깥 1층 --> 
     <div id="outside" class="hidden">
-    <p><span style="font-weight: bold;">[건물 바깥]</span><br><br>가벼운 눈발이 흩날리고 있다. 사람이 적어 한적한 겨울 풍경이다.<br><br>저택을 기준으로 왼편은 유리로 된 <span style="color: #DA0202;">온실</span>, 오른편은 작은 <span style="color: #DA0202;">천문대</span>인 듯하다.<br><span style="color: #DA0202;">저택 뒤편</span>에도 무언가 있는 듯한데…</p>
+    <p><span style="font-weight: bold;">[건물 바깥]</span><br><br>눈발이 흩날리고 있다. 황량한 겨울 풍경이다.<br><br>저택을 기준으로 왼편은 유리로 된 <span style="color: #632424;">온실</span>, 오른편은 작은 <span style="color: #632424;">천문대</span>인 듯하다.<br><span style="color: #632424;">저택 뒤편</span>에도 무언가 있는 듯한데…</p>
     <button onclick="goToWithSound('greenhouse', 'zzapwalk_inside.mp3')">온실</button>
     <button onclick="goToWithSound('astro', 'zzapdoor.mp3')">천문대</button>
     <button onclick="goToWithSound('back', 'zzapdor.mp3')">저택 뒤편</button><br>
@@ -750,27 +514,13 @@
 
   <!-- 온실 --> 
 <div id="greenhouse" class="hidden">
-<p><span style="font-weight: bold;">[온실]</span><br><br>유리로 사방을 감싼 온실. 안으로 들어가자 따뜻한 공기가 온몸을 감싼다.<br>날씨는 추운 겨울이지만, 온실 안에는 각양각색의 꽃과 나무들이 조화를 이루며 자라나 있다.<br><span style="color: #DA0202;">꽃</span>이 온실 한켠의 테이블 위를 가득 메우고 있다. 가져가도 될 것 같다.<br>안쪽에는 <span style="color: #DA0202;">창고</span>가 하나 보인다.</p>
-<button id="greenhouse-pick" onclick="goTodel('greenhouse-flower', 'greenhouse-pick')">꽃을 가져간다</button>
-<button onclick="goTo('greenhouse-storage')">창고를 살펴본다</button><br>
+<p><span style="font-weight: bold;">[온실]</span><br><br>유리로 사방을 감싼 온실.<br>테이블을 메우고 있던 꽃이 보이지 않는다.</p>
 <button class="nav-button" onclick="goTo('outside')">나가기</button>
-</div>
-
-<!-- 온실:꽃 --> 
-<div id="greenhouse-flower" class="hidden">
-<p><span style="font-weight: bold;">[온실]</span><br><br>꽃을 한 송이 가져갔다. 꽃향기가 코끝을 스친다.</p>
-<button class="nav-button" onclick="goTo('greenhouse')">나가기</button>
-</div>
-
-<!-- 온실:창고 --> 
-<div id="greenhouse-storage" class="hidden">
-<p><span style="font-weight: bold;">[온실]<br>[창고]</span><br><br>창고 안에는 온실 관리에 필요한 장비가 보관되어 있다.<br>흙과 비료, 삽, 정원가위 등등… 사용법을 모르는 장비는 함부로 손대지 않는 편이 좋을 것 같다.</p>
-<button class="nav-button" onclick="goTo('greenhouse')">나가기</button>
 </div>
 
 <!-- 천문대 --> 
 <div id="astro" class="hidden">
-<p><span style="font-weight: bold;">[천문대]</span><br><br>지붕 위에 광학 망원경을 탑재한 소형 천문대.<br>밤이 되면 망원경을 자유롭게 사용해 별을 관찰할 수 있을 것 같다.<br>천문대 안에서는 <span style="color: #DA0202;">기상 예측기</span>라고 적힌 장비와 소규모 <span style="color: #DA0202;">전시관</span>도 찾을 수 있다.</p>
+<p><span style="font-weight: bold;">[천문대]</span><br><br>지붕 위에 광학 망원경을 탑재한 소형 천문대.<br>밤이 되면 망원경을 자유롭게 사용해 별을 관찰할 수 있을 것 같다.<br>천문대 안에서는 <span style="color: #632424;">기상 예측기</span>라고 적힌 장비와 소규모 <span style="color: #632424;">전시관</span>도 찾을 수 있다.</p>
 <button onclick="goTo('astro-weather')">기상 예측기</button>
 <button onclick="goTo('astro-exhibit')">전시관</button><br>
 <button class="nav-button" onclick="goTo('outside')">나가기</button>
@@ -784,7 +534,7 @@
 
 <!-- 천문대:전시관 --> 
 <div id="astro-exhibit" class="hidden">
-<p><span style="font-weight: bold;">[천문대]<br>[전시관]</span><br><br>우주와 관련된 흥미로운 사실들을 알 수 있는 전시관.<br>행성 모형이 천장에 걸려 있어 마치 박물관에 온 것 같은 느낌을 준다.<br>전시관을 둘러보다 보니 <span style="color: #DA0202;">수호성 테스트</span>라고 쓰인 작은 오락 기계와 <span style="color: #DA0202;">천체 엽서</span> 코너가 눈에 들어온다.</p>
+<p><span style="font-weight: bold;">[천문대]<br>[전시관]</span><br><br>우주와 관련된 흥미로운 사실들을 알 수 있는 전시관.<br>행성 모형이 천장에 걸려 있어 마치 박물관에 온 것 같은 느낌을 준다.<br>전시관을 둘러보다 보니 <span style="color: #632424;">수호성 테스트</span>라고 쓰인 작은 오락 기계와 <span style="color: #632424;">천체 엽서</span> 코너가 눈에 들어온다.</p>
 <button onclick="goTo('star-test')">수호성 테스트</button>
 <button onclick="goTo('astro-postcards')">천체 엽서</button><br>
 <button class="nav-button" onclick="goTo('astro')">나가기</button>
@@ -858,7 +608,7 @@
 
 <!-- 천문대:전시관:천체 엽서 --> 
 <div id="astro-postcards" class="hidden">
-<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[천체 엽서]</span><br><br>우주의 풍경을 찍은 엽서 몇 장을 무료로 배포하고 있는 코너.<br>옆에는 작은 <span style="color: #DA0202;">우체통</span>도 있다.</p>
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[천체 엽서]</span><br><br>우주의 풍경을 찍은 엽서 몇 장을 무료로 배포하고 있는 코너.<br>옆에는 작은 <span style="color: #632424;">우체통</span>도 있다.</p>
 <button onclick="goTo('astro-postbox')">우체통 확인하기</button><br>
 <button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
 </div>
@@ -874,7 +624,7 @@
 
 <!-- 저택 뒤편 --> 
 <div id="back" class="hidden">
-<p><span style="font-weight: bold;">[저택 뒤편]</span><br><br>잘 다듬어진 길이 저택 뒤쪽으로 이어진다.<br>낮은 벽돌 담에 감싸인 <span style="color: #DA0202;">묘지</span>가 자리하고 있다.<br>묘지에서 조금 떨어진 곳에는 숲으로 이어지는 <span style="color: #DA0202;">산책로</span>가 보인다.</p>
+<p><span style="font-weight: bold;">[저택 뒤편]</span><br><br>잘 다듬어진 길이 저택 뒤쪽으로 이어진다.<br>낮은 벽돌 담에 감싸인 <span style="color: #632424;">묘지</span>가 자리하고 있다.<br>묘지에서 조금 떨어진 곳에는 숲으로 이어지는 <span style="color: #632424;">산책로</span>가 보인다.</p>
 <button onclick="goTo('back-cemetery')">묘지</button>
 <button onclick="goTo('back-trail')">산책로</button><br>
 <button class="nav-button" onclick="goTo('outside')">나가기</button>
@@ -902,7 +652,7 @@
 
 <!-- 저택 뒤편:산책로 --> 
 <div id="back-trail" class="hidden">
-<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]</span><br><br>숲으로 들어서면 높게 자라난 침엽수가 흰 눈을 떠받친 채 산책로 양편을 빼곡히 메우고 있다.<br>왼쪽은 이곳으로 왔을 때 보았던 <span style="color: #DA0202;">역</span>으로 이어지는 듯하다.<br><span style="color: #DA0202;">오른쪽 길</span>도 어딘가로는 이어지는 듯한데… 지금은 막혀 있다.</p>
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]</span><br><br>숲으로 들어서면 높게 자라난 침엽수가 흰 눈을 떠받친 채 산책로 양편을 빼곡히 메우고 있다.<br>왼쪽은 이곳으로 왔을 때 보았던 <span style="color: #632424;">역</span>으로 이어지는 듯하다.<br><span style="color: #632424;">오른쪽 길</span>도 어딘가로는 이어지는 듯한데… 지금은 막혀 있다.</p>
 <button onclick="goTo('back-station')">역</button>
 <button onclick="goTo('back-right')">오른쪽 길</button><br>
 <button class="nav-button" onclick="goTo('back')">나가기</button>
@@ -910,7 +660,7 @@
 
 <!-- 저택 뒤편:산책로:역 --> 
 <div id="back-station" class="hidden">
-<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[역]</span><br><br>산책로 왼쪽으로 걷다 보면 철로와 함께 작은 <span style="color: #DA0202;">역사</span>가 눈에 들어온다.<br>이곳에 도착했을 때 산악열차를 타고 바로 이 역사에서 내렸던 기억이 난다.</p>
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[역]</span><br><br>산책로 왼쪽으로 걷다 보면 철로와 함께 작은 <span style="color: #632424;">역사</span>가 눈에 들어온다.<br>이곳에 도착했을 때 산악열차를 타고 바로 이 역사에서 내렸던 기억이 난다.</p>
 <button onclick="goTo('back-station-inside')">역사 안으로 들어간다</button><br>
 <button class="nav-button" onclick="goTo('back-trail')">나가기</button>
 </div>
