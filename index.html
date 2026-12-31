@@ -1196,99 +1196,65 @@ function goBack() {
 }
 
 
-
-
 //여기서부터 특정 장소에서 사용하도록 되어 있는 함수!!!!
-//★★★★★헌화★★★★★
-function giveflower(buttonId, targetPage = 'flowerpage') {
-  if (currentUser.key === 1) {
-    const btn = document.getElementById(buttonId);
-    if (btn) btn.remove();
-
-    if (targetPage === 'del-grave-flower') {
-      currentUser.coin = (currentUser.coin || 0) + 1;
-      updateCoinDisplay();
-    }
-
-    goTo(targetPage);
+function ev1(buttonId) {
+  if (currentUser.POW >= 4) {
+    goTo('evi');
   } else {
-    alert("꽃을 가지고 있지 않다. 어디서 구할 수 있을까...");
-  }
-}
-  
-    
-//★★★★★벽난로★★★★★
-function makefire(buttonId) {
-  if (currentUser.fire === 1) {
-    // 버튼 제거
-    const btn = document.getElementById(buttonId);
-    if (btn) btn.remove();  // 단 한 번만 제거
-    goTo('fireplace1');
-  } else {
-    alert("장작을 가지고 있지 않다. 둘러보면 찾을 수 있으려나?");
+    const result = document.getElementById('evi2-result');
+    result.innerText = "자세히 보기에는 지나치게 참혹한 모습이다.";
   }
 }
 
-//★★★★★조종석★★★★★
-function retryCockpitEntry() {
-  if (currentUser.LUC >= 3) {
-    if (!currentUser.backCockpitReward) {
-      currentUser.coin = (currentUser.coin || 0) + 1;
-      currentUser.backCockpitReward = true;
-      updateCoinDisplay();
-    }
-    goTo('back-cockpit2');
+function ev2(buttonId) {
+  if (currentUser.POW >= 4) {
+    goTo('evi2');
   } else {
-    goTo('back-cockpit3');
+    const result = document.getElementById('evi4-result');
+    result.innerText = "자세히 살펴보았지만 딱히 눈에 띄는 것이 없다.";
   }
 }
 
-    
+function ev3(buttonId) {
+  if (currentUser.STR >= 4) {
+    goTo('evi3');
+  } else {
+    const result = document.getElementById('evi6-result');
+    result.innerText = "조명을 밀어 보았지만 너무 무거운 탓에 움직여지지 않는다.";
+  }
+}
+
+function ev5(buttonId) {
+  if (currentUser.OBS >= 4) {
+    goTo('evi5');
+  } else {
+    const result = document.getElementById('evi8-result');
+    result.innerText = "눈에 띄는 것은 없다.";
+  }
+}
+
+function ev6(buttonId) {
+  if (currentUser.LUC >= 4) {
+    goTo('evi6');
+  } else {
+    const result = document.getElementById('evi10-result');
+    result.innerText = "딱히 눈에 띄는 것은 없다..";
+  }
+}
+
 //★★★★★퀴즈★★★★★
 function checkSecretCode() {
   const input = document.getElementById('secret-code-input').value;
-  if (input === "우유에 말아먹는 두바이 쫀득 그릭요거트 우베 찹쌀 양쯔깐루 머랭롤") { // 원하는 정답
+  if (input === "에르네스토 프로켈") { // 원하는 정답
     const codebox = document.getElementById('codebox');
-    if (codebox) {
-      codebox.style.display = 'none';
-      codebox.setAttribute('data-used', 'true');  // ✅ 한 번 사용했음을 표시
-    }
-    goTo('notary5');
+    goTo('evi13');
   } else {
     const result = document.getElementById('secret-code-result');
-    result.innerText = "공증인은 침묵하고 있다... 아무래도 이게 정답이 아닌 것 같다.";
+    result.innerText = "잠겨 있는 방이다.";
   }
 }    
-//★★★★★금고★★★★★
-function checkGumgoCode() {
-  const input = document.getElementById('gumgo-code-input').value;
 
-  if (input === "7979") {
-    const button = document.getElementById('gumgo-confirm-button');
-    if (button) {
-      button.style.display = 'none';
-      button.setAttribute('data-used', 'true');
-    }
-    goTo('gumgo');
-  } else {
-    const result = document.getElementById('gumgo-code-result');
-    result.innerText = "금고는 열리지 않는다. 이 비밀번호가 아닌 모양이다.";
-  }
-}
-//★★★★★편지지★★★★★
-function sendFutureLetter() {
-  const letter = document.getElementById('future-letter-input').value.trim();
-  const result = document.getElementById('future-letter-result');
 
-  if (!letter) {
-    result.innerText = '한마디를 적어 주세요.';
-    return;
-  }
-
-  currentUser.futureletter = letter;
-  result.innerText = '편지를 우체통에 넣었다.';
-  document.getElementById('future-letter-send').style.display = 'none';
-}  
 //★★★★★음료 디스펜서★★★★★
 // 음료 효과음 공통
 let drinkAudio = new Audio("zzapdrink.mp3");
