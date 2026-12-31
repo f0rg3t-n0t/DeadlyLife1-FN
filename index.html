@@ -1208,138 +1208,345 @@ function ev6(buttonId) {
 //★★★★★퀴즈★★★★★
 function checkSecretCode() {
   const input = document.getElementById('secret-code-input').value;
-  if (input === "에르네스토 프로켈") { // 원하는 정답
+  if (input === "여로") { // 원하는 정답
     const codebox = document.getElementById('codebox');
-    goTo('evi13');
+    goTo('yeoroom');
   } else {
     const result = document.getElementById('secret-code-result');
     result.innerText = "잠겨 있는 방이다.";
   }
 }    
 
+function loadFinalReport() {
+  document.body.innerHTML = '';
 
-//★★★★★음료 디스펜서★★★★★
-// 음료 효과음 공통
-let drinkAudio = new Audio("zzapdrink.mp3");
-function playDrinkSound() {
-  drinkAudio.pause();
-  drinkAudio.currentTime = 0;
-  drinkAudio.play();
+  document.body.style.cssText = `
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: #f5f5f5;
+    color: #333;
+    font-family: 'Noto Sans KR', sans-serif;
+  `;
+
+  document.getElementById('final-report-style')?.remove();
+
+  const style = document.createElement('style');
+  style.id = 'final-report-style';
+  style.textContent = `
+    #final-report {
+      box-sizing: border-box;
+      width: 90%;
+      max-width: 420px;
+      overflow: hidden;
+      background: #fafafa;
+      border: 1px solid #b5b5b5;
+      border-radius: 12px;
+      box-shadow:
+        0 4px 8px rgba(0, 0, 0, .06),
+        0 16px 35px rgba(0, 0, 0, .15);
+      animation: finalReportFloat 1.5s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 8px 14px;
+      background: #eaeaea;
+    }
+
+    .report-close {
+      position: relative;
+      display: block;
+      width: 24px;
+      height: 24px;
+      background: #632424;
+      border-radius: 5px;
+    }
+
+    .report-close::before,
+    .report-close::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14px;
+      height: 2.8px;
+      background: white;
+      border-radius: 1px;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .report-close::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    .report-divider {
+      height: 1px;
+      background: #ccc;
+    }
+
+    .report-content {
+      padding: 26px 23px 28px;
+      color: #333;
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    .report-status {
+      min-height: 24px;
+      margin: 0 0 3px;
+      color: #632424;
+      font-style: italic;
+    }
+
+    .report-saving {
+      min-height: 24px;
+      margin: 0;
+      color: #808080;
+      font-family: monospace;
+      font-style: italic;
+    }
+
+    .report-progress-track {
+      height: 4px;
+      overflow: hidden;
+      margin: 8px 0 20px;
+      background: #dedede;
+      border-radius: 3px;
+    }
+
+    .report-progress-fill {
+      width: 0;
+      height: 100%;
+      background: #632424;
+      border-radius: 3px;
+      transition: width 3.2s ease-in-out;
+    }
+
+    .report-details {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .45s ease;
+    }
+
+    .report-section-label {
+      margin: 0 0 7px;
+      color: #632424;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .7px;
+    }
+
+    .report-data-line {
+      margin: 0 0 7px;
+      color: #333;
+      font-family: monospace;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .report-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px 12px;
+      margin: 8px 0 12px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .report-stats span {
+      white-space: nowrap;
+    }
+
+    .report-findings {
+      display: grid;
+      gap: 7px;
+      margin: 16px 0 0;
+      text-align: left;
+    }
+
+    .report-finding {
+      min-height: 1.8em;
+      margin: 0;
+      color: #333;
+      font-size: .95em;
+      font-style: italic;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .report-footer {
+      margin: 22px 0 0;
+      color: #888;
+      font-size: 11px;
+      text-align: right;
+      opacity: 0;
+      transition: opacity .45s ease;
+    }
+
+    @keyframes finalReportFloat {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .report-content {
+        padding: 23px 18px 25px;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const div = document.createElement('div');
+  div.id = 'final-report';
+
+  const header = document.createElement('div');
+  header.className = 'report-header';
+
+  const closeMark = document.createElement('span');
+  closeMark.className = 'report-close';
+  closeMark.setAttribute('aria-hidden', 'true');
+  header.appendChild(closeMark);
+
+  const divider = document.createElement('div');
+  divider.className = 'report-divider';
+
+  const content = document.createElement('div');
+  content.className = 'report-content';
+
+  const status = document.createElement('p');
+  status.className = 'report-status';
+  status.textContent =
+    `초세계급 ${currentUser.class} 님이 조사를 완료하였습니다…`;
+
+  const saving = document.createElement('p');
+  saving.className = 'report-saving';
+  saving.textContent = '획득한 증거를 정리하는 중…';
+
+  const progressTrack = document.createElement('div');
+  progressTrack.className = 'report-progress-track';
+
+  const progressFill = document.createElement('div');
+  progressFill.className = 'report-progress-fill';
+  progressTrack.appendChild(progressFill);
+
+  const details = document.createElement('div');
+  details.className = 'report-details';
+
+  const sectionLabel = document.createElement('p');
+  sectionLabel.className = 'report-section-label';
+  sectionLabel.textContent = '[ USER DATA ]';
+  details.appendChild(sectionLabel);
+
+  const userData = document.createElement('p');
+  userData.className = 'report-data-line';
+  userData.textContent = `User ID : ${currentUser.id}`;
+  details.appendChild(userData);
+
+  const stats = document.createElement('div');
+  stats.className = 'report-stats';
+
+  ['STR', 'INT', 'OBS', 'POW', 'LUC'].forEach(statName => {
+    const item = document.createElement('span');
+    item.textContent = `${statName} ${currentUser[statName]}`;
+    stats.appendChild(item);
+  });
+
+  details.appendChild(stats);
+
+  const findings = [];
+
+  const evidence = [
+    ['evid1', '상처 사이로 보이는 작고 뾰족한 검은색 이물질'],
+    ['evid2', '일격에 사망했거나 기습을 당한 것으로 추정'],
+    ['evid3', 'Y 또는 T로 보이는 피로 적힌 알파벳'],
+    ['evid4', '일부는 정교하고 일부는 어설픈 산책로의 눈 조각상'],
+    ['evid5', '델의 묘비 방향으로 난 두 종류의 발자국'],
+    ['evid6', '신발에 묻은 잡초'],
+    ['evid7', '시체 부근의 구겨진 원고지'],
+    ['evid8', '개인실 쓰레기통에 버려진 원고지'],
+    ['evid9', '산책로 오른쪽 길에 떨어진 종이와 두 개의 조각칼'],
+  ];
+
+  evidence.forEach(([key, text]) => {
+    if (currentUser[key] === true) {
+      findings.push(text);
+    }
+  });
+
+  const findingsContainer = document.createElement('div');
+  findingsContainer.className = 'report-findings';
+
+  const findingElements = findings.map(() => {
+    const line = document.createElement('p');
+    line.className = 'report-finding';
+    findingsContainer.appendChild(line);
+    return line;
+  });
+
+  details.appendChild(findingsContainer);
+
+  content.append(status, saving, progressTrack, details);
+  div.append(header, divider, content);
+  document.body.appendChild(div);
+
+  function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  async function typeFinding(line, text) {
+    line.textContent = '';
+
+    for (const char of Array.from(text)) {
+      line.textContent += char;
+      await wait(45);
+    }
+  }
+
+  async function showReport() {
+    await new Promise(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    });
+
+    progressFill.style.width = '100%';
+    await wait(3250);
+
+    details.style.visibility = 'visible';
+    details.style.opacity = '1';
+    await wait(450);
+
+    for (let i = 0; i < findingElements.length; i++) {
+      await typeFinding(findingElements[i], findings[i]);
+      await wait(180);
+    }
+
+    const footer = document.createElement('p');
+    footer.className = 'report-footer';
+    footer.textContent = '별도의 제출은 필요로 하지 않습니다.';
+    details.appendChild(footer);
+
+    requestAnimationFrame(() => {
+      footer.style.opacity = '1';
+    });
+  }
+
+  showReport();
 }
-// 일반 음료 선택 함수
-function selectDrink(type) {
-  const messages = {
-    "vegi": { title: "야채편백찜", desc: "배추, 청경채, 버섯 등을 편백 찜통에 넣어 익힌 요리. 재료 본연의 건강한 맛을 즐길 수 있다." },
-    "beef": { title: "뵈프 부르기뇽", desc: "레드 와인 소스에 부드럽게 끓여낸 소고기 요리. 감자 퓌레를 곁들여 맛의 균형을 잡았다. 와인이나 칵테일과 잘 어울릴 것 같다." },
-  };
-  const msg = messages[type];
-  const resultBox = document.getElementById("drink-result");
-  resultBox.innerHTML = `<p><span style="font-weight: bold;">[${msg.title}]</span><br><br>${msg.desc}</p>`;
-  // 애니메이션 적용
-  resultBox.style.animation = "none";
-  void resultBox.offsetWidth;
-  resultBox.style.animation = "pop 0.6s ease-out";
-  playDrinkSound();
-}
-//랜덤 음료
-let randomClickCount = 0;
-const randomLimit = 3;
-function selectRandomDrink() {
-  if (randomClickCount >= randomLimit) {
-    document.getElementById("drink-result").innerText = "오늘의 사용 횟수를 초과한 모양이다.";
-    return;
-  }
-  const messages = [
-  { title: "푸팟퐁커리", desc: "게 튀김이 들어간 태국식 커리." },
 
-  { title: "소고기 스테이크", desc: "미디엄 레어로 잘 익은 스테이크. 고급스러워 보인다." },
-
-  { title: "까맣게 탄 식빵", desc: "토스터에 너무 오래 돌렸나?" },
-
-  { title: "사과 조각", desc: "신선한 사과 한 조각. 비타민 보충에 필요하다." },
-
-  { title: "생당근", desc: "소스 없이 느끼는 당근의 향." },
-
-  { title: "네기토로 군함", desc: "다진 참치에 파를 곁들인 군함 초밥." },
-
-  { title: "계란후라이", desc: "딱 알맞은 반숙으로 구운 계란후라이. 당신은 소금 파? 케첩 파?" },
-
-  { title: "불닭볶음면", desc: "자극적인 매운맛이 입맛을 강타하는 인스턴트 라면." },
-
-  { title: "볼로네제", desc: "다진 고기가 들어간 토마토 파스타." },
-
-  { title: "삼겹살 쌈", desc: "노릇하게 구운 삼겹살을 상추 위에 올려 쌈장과 마늘을 곁들였다." },
-
-  { title: "와플", desc: "달콤한 반죽을 바삭하게 구워낸 정통 와플." },
-
-  { title: "카프레제 샐러드", desc: "토마토와 치즈를 예쁘게 담아낸 건강 샐러드." },
-
-  { title: "앤초비 페이스트", desc: "요리용 페이스트. 그냥 먹으면 앤초비의 감칠맛을 그대로 느낄 수 있다." },
-
-  { title: "날계란", desc: "신선한 식용 날계란. 사람에게 던지는 용도가 아니다!" },
-
-  { title: "돌처럼 딱딱한 빵", desc: "빵칼에 아무리 힘을 줘도 잘리지 않는다." },
-
-  { title: "튀긴 신발", desc: "신발도 튀기면 맛있다는데, 정말일까?" },
-
-  { title: "감자 수프", desc: "양파와 감자를 넣어 끓인 따뜻한 수프. 크루통이 올라가 있다." },
-
-  { title: "피시 앤 칩스", desc: "튀김옷 안에 부드러운 생선살이 들어 있다. 감자튀김과 함께 먹어 보자." },
-
-  { title: "산라탕", desc: "달걀이 들어간 매콤새콤한 수프. 걸쭉한 질감이 특징이다." },
-
-  { title: "하가우", desc: "쫄깃한 만두피 안에 새우가 들어간 딤섬." },
-
-  { title: "슈바인학센", desc: "오븐에 구운 돼지 요리. 겉면이 바삭바삭하고 안쪽은 촉촉하다." },
-
-  { title: "낫토", desc: "콩으로 만든 발효 건강식. 쭉 늘어나는 낫토 실이 특징." },
-
-  { title: "동치미", desc: "시원한 국물이 속을 다스려 주는 물김치. 살얼음이 들어가 있다." },
-
-  { title: "푸틴", desc: "감자튀김 위에 치즈와 그레이비 소스를 부어 먹는 요리. 따끈따끈하다." },
-
-  { title: "마시멜로", desc: "말랑말랑하다." },
-
-  { title: "후춧가루", desc: "에취! 시원하게 재채기를 하고 싶을 때 써 보자." }
-];
-  const randomIndex = Math.floor(Math.random() * messages.length);
-  const msg = messages[randomIndex];
-  const resultBox = document.getElementById("drink-result");
-  resultBox.innerHTML = `<p><span style="font-weight: bold;">[${msg.title}]</span><br><br>${msg.desc}</p>`;
-  // 애니메이션 재적용
-  resultBox.style.animation = "none";
-  void resultBox.offsetWidth;
-  resultBox.style.animation = "pop 0.6s ease-out";
-  playDrinkSound();
-  // 클릭 횟수 증가
-  randomClickCount++;
-  if (randomClickCount >= randomLimit) {
-    document.getElementById("random-button").disabled = true;
-    document.getElementById("random-button").innerText = "사용 불가";
-  }
-}
-
-//랜덤음료공모전
-function addgongmo() {
-  const input = document.getElementById('gongmo').value.trim();
-  // currentUser.gongmo가 없다면 초기화
-  if (!currentUser.gongmo) {
-    currentUser.gongmo = [];
-  }
-  // 2번 이상 제출 시 제한
-  if (currentUser.gongmo.length >= 2) {
-    alert("이미 공모전에 메뉴를 제출했습니다!");
-    return;
-  }
-  if (input === "") {
-    alert("메뉴를 입력해 주세요.");
-    return;
-  }
-  // 제출 처리
-  currentUser.gongmo.push(input);
-  document.getElementById('gongmo-result').innerText = "공모전에 메뉴를 제출했습니다.";
-  document.getElementById('gongmo').value = "";
-}
 
   </script>
 <script src="final-report.js"></script>
