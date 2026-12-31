@@ -1034,76 +1034,39 @@ function goTo(page) {
   target.classList.add('fade-in');
   clearOutputs();
   pageHistory.push(page);
-  //[중요]특정 페이지 진입 시 스탯(코인 등)변동
-if (['notary3-2', 'flowerpage', 'sofa1-2', 'fireplace1', 'feed2', 'kanmag3'].includes(page)) {
-    currentUser.coin = (currentUser.coin || 0) + 1;
-    updateCoinDisplay();
+
+ //[중요]특정 페이지 진입 시 증거 획득
+    if (['evi1'].includes(page)) {
+    currentUser.evid1 = true;
   }
-  if (['notary5'].includes(page)) {
-    currentUser.coin = (currentUser.coin || 0) + 2;
-    updateCoinDisplay();
+    if (['evi2'].includes(page)) {
+    currentUser.evid2 = true;
   }
-if (['flowerobtain', 'greenhouse-flower'].includes(page)) {
-  currentUser.key = 1;
-  updateCoinDisplay();
-}
-    if (['multitable1'].includes(page)) {
-    currentUser.chingu = true;
-    updateCoinDisplay();
+    if (['evi3'].includes(page)) {
+    currentUser.evid3 = true;
   }
-    if (['gumgo'].includes(page)) {
-    currentUser.gumgo = true;
-    updateCoinDisplay();
+    if (['evi4'].includes(page)) {
+    currentUser.evid4 = true;
   }
-      if (['notary3-3'].includes(page)) {
-    currentUser.notasad = true;
-    updateCoinDisplay();
+    if (['evi5'].includes(page)) {
+    currentUser.evid5 = true;
   }
-        if (['notary5'].includes(page)) {
-    currentUser.notaquiz = true;
-    updateCoinDisplay();
+    if (['evi6'].includes(page)) {
+    currentUser.evid6 = true;
   }
-          if (['star-saturn'].includes(page)) {
-    currentUser.post = "토성이";
-    updateCoinDisplay();
+    if (['evi7'].includes(page)) {
+    currentUser.evid7 = true;
   }
-          if (['star-mercury'].includes(page)) {
-    currentUser.post = "수성이";
-    updateCoinDisplay();
+    if (['evi8'].includes(page)) {
+    currentUser.evid8 = true;
   }
-          if (['star-venus'].includes(page)) {
-    currentUser.post = "금성이";
-    updateCoinDisplay();
-  }
-          if (['star-mars'].includes(page)) {
-    currentUser.post = "화성이";
-    updateCoinDisplay();
-  }
-            if (['kanmag1'].includes(page)) {
-    currentUser.hotmuffin = true;
-    updateCoinDisplay();
-  }
-              if (['kanmag2'].includes(page)) {
-    currentUser.americano = true;
-    updateCoinDisplay();
+    if (['evi9'].includes(page)) {
+    currentUser.evid9 = true;
   }
     if (page === 'starting-point') {
     document.getElementById('persistent-nav').style.display = 'flex';
-  }
-  //얘네는 버튼 없애기용인데 이렇게 하지 말고 goTodel 사용을 고려할 것 ...
-  const flowerButton = document.getElementById('flower-button-box');
-if (flowerButton) {
-  // 한 번이라도 헌화한 경우에는 다시 보이지 않음
-  flowerButton.style.display = (page === 'flowerpage') ? 'none' : 'block';
-}
-  const codebox = document.getElementById('codebox');
-if (page === 'notary4' && codebox) {
-  const alreadyUsed = codebox.getAttribute('data-used') === 'true';
-  codebox.style.display = alreadyUsed ? 'none' : 'block';
-}
-  document.getElementById('user-display').classList.remove('hidden');
-}
-
+  }}
+    
 //★★★★★goTodel(이동과 동시에 버튼 삭제)★★★★★   
 function goTodel(targetPage, buttonId) {
   const btn = document.getElementById(buttonId);
