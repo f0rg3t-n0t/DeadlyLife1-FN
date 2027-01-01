@@ -387,8 +387,8 @@
   <!-- 스타팅 포인트 -->  
   <div id="starting-point" class="hidden">
     <p><span style="font-weight: bold;">[건물 입구]</span><br><br>거대한 저택의 현관 앞.<br>현관과 벽, 창문과 지붕에 이르기까지 모든 부분이 섬세하게 꾸며진 오래된 건물의 모습이 눈에 들어온다.<br>눈 덮인 지붕 아래로 핏빛 페인트가 엿보인다.<br>벽돌 사이로 겹겹이 쌓인 시간의 무게가 온몸을 옥죄는 것 같다…<br>이 현관을 기점 삼아 건물 안으로 들어가거나, 다른 시설물을 둘러보고 돌아올 수 있다.</p>    
-    <button onclick="goToWithSound('inside','zzapwalk_inside.mp3')">건물 안으로 들어간다</button><br>
-    <button onclick="goToWithSound('outside','zzapwalk_outside.mp3')">건물 밖으로 나간다</button>
+    <button onclick="goTo('inside')">건물 안으로 들어간다</button>
+    <button onclick="goTo('outside')">건물 밖으로 나간다</button>
   </div>
 
   <!-- 내부 1층 --> 
@@ -406,7 +406,7 @@
   <!-- 내빈용 객실 --> 
 <div id="guest-suite" class="hidden">
 <p><span style="font-weight: bold;">[내빈용 객실]</span><br><br>이곳을 찾아온 초세계급들을 위해 준비된 개인실. 문 앞에는 방 주인의 이름을 적은 명패가 붙어 있다.</p>
-      <button onclick="goTo('suite1')">개인실을 조사한다</button>
+      <button onclick="goTo('suite1')">개인실을 조사한다</button><br>
 <button class="nav-button" onclick="goTo('inside')">나가기</button>
 </div>
 
@@ -451,7 +451,7 @@
 <!-- 응접실:테이블 --> 
 <div id="guestroom2" class="hidden">
 <p><span style="font-weight: bold;">[응접실]<br>[테이블]</span><br><br>무거워 보이는 테이블. 손으로 더듬어 보자 나뭇결이 느껴진다.<br>테이블 한쪽에는 책 몇 권이 놓인 한 단짜리 <span style="color: #632424;">책꽂이</span>가 배치되어 있다.</p>
-<button onclick="goTo('bookshelf')">책꽂이</button>
+<button onclick="goTo('bookshelf')">책꽂이</button><br>
 <button class="nav-button" onclick="goTo('guestroom')">나가기</button>
 </div>
 
@@ -564,7 +564,7 @@
 <!-- 저택 뒤편:묘지:라토 시체 --> 
 <div id="del-grave" class="hidden">
 <p><span style="font-weight: bold;">[저택 뒤편]/[묘지]<br>[라토의 시체]</span><br><br>
-한 점의 거대한 조각상처럼 놓여있는 라토의 시체.<br>죽은 지 얼마 되지 않은 듯 약간의 온기가 느껴진다.<br>목에는 크기가 제각각인 원형의 상처들이 촘촘히 모여 있으며, 그 상처들로부터 피가 흘러내리고 있다.</p>
+한 점의 거대한 조각상처럼 놓여있는 라토의 시체.<br>죽은 지 얼마 되지 않은 듯 약간의 온기가 느껴진다.</p>
 <button onclick="goTo('latoshiche')">시체를 자세히 본다</button><br>
 <button onclick="goTo('aroundshiche')">시체 주변을 살펴본다</button><br> 
 <button class="nav-button" onclick="goTo('back-cemetery')">나가기</button>
@@ -573,10 +573,12 @@
   <!-- 저택 뒤편:묘지:시체 자세히 --> 
 <div id="latoshiche" class="hidden">
 <p><span style="font-weight: bold;">[저택 뒤편]/[묘지]<br>[라토의 시체]</span><br><br>
-한 점의 거대한 조각상처럼 놓여있는 라토의 시체.<br>죽은 지 얼마 되지 않은 듯 약간의 온기가 느껴진다.<br>목에는 크기가 제각각인 원형의 상처들이 촘촘히 모여 있으며, 그 상처들로부터 피가 흘러내리고 있다.</p>
+목에 크기가 제각각인 원형의 상처들이 촘촘히 모여 있으며, 그 상처들로부터 피가 흘러내리고 있다.</p>
 <button id="e1" onclick="ev1('e1')">상처를 가까이서 본다</button><br>
 <button id="e2" onclick="ev2('e2')">몸 전체를 살펴본다</button><br>
 <button class="nav-button" onclick="goTo('del-grave')">나가기</button>
+<p id="evi1-result"></p>
+<p id="evi2-result"></p>
 </div>
 
   <!-- 저택 뒤편:묘지:시체 자세히 --> 
@@ -586,6 +588,8 @@
 <button id="e7" onclick="ev7('e7')">주변을 걸어 본다</button><br>
 <button id="e3" onclick="ev3('e3')">조명을 움직여 본다</button><br>
 <button class="nav-button" onclick="goTo('del-grave')">나가기</button>
+<p id="evi7-result"></p>
+<p id="evi3-result"></p>
 </div>
 
   <!-- 시체 쪽 증거1 --> 
@@ -637,7 +641,7 @@
 <div id="back-right" class="hidden">
 <p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[오른쪽 길]</span><br><br>끝이 막혀 있는 길.<br>눈으로 덮인 길 <span style="color: #632424;">바닥</span> 위로 의문의 <span style="color: #632424;">조각상</span>이 놓인 것이 보인다.</p>
 <button onclick="goTo('badak')">바닥</button>
-<button onclick="goTo('jogak)">조각상</button><br>  
+<button onclick="goTo('jogak')">조각상</button><br>  
 <button class="nav-button" onclick="goTo('back-trail')">나가기</button>
 </div>
 
@@ -645,8 +649,9 @@
 <div id="badak" class="hidden">
 <p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[오른쪽 길]</span><br><br>길 위로 무언가 떨어져 있는 것이 보인다.</p>
 <button onclick="goTo('evi9')">떨어진 물건을 확인한다</button><br>
-<button id="e5" onclick="ev5('e5')">주변을 걸어 본다</button><br>
+<button id="e5" onclick="ev5('e5')">길을 잘 살펴본다</button><br>
 <button class="nav-button" onclick="goTo('back-right')">나가기</button>
+<p id="evi5-result"></p>
 </div>
 
 <!-- 저택 뒤편:산책로:오른쪽 길 --> 
@@ -663,6 +668,7 @@
 <p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[오른쪽 길]</span><br><br>
 눈에 덮여 잘 보이지는 않지만, 델의 묘비로 향하는 희미한 발자국을 두 종류 확인할 수 있다.<br>하나는 맨발, 하나는 신발 자국.</p>
 <button class="nav-button" onclick="goTo('badak')">나가기</button>
+<p id="evi5-result"></p>
 </div>
 
 <!-- 저택 뒤편:산책로:오른쪽 길 --> 
@@ -670,6 +676,7 @@
 <p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[오른쪽 길]</span><br><br>눈으로 만든 거대한 조각상. 오늘 점심까지만 해도 없었던 것 같은데...</p>
 <button onclick="goTo('evi4')">조각상을 자세히 들여다본다</button><br>
 <button class="nav-button" onclick="goTo('back-right')">나가기</button>
+<p id="evi4-result"></p>
 </div>
 
 <!-- 저택 뒤편:산책로:오른쪽 길 --> 
@@ -693,6 +700,7 @@
 <em>「……그 마주침이 우연이듯이, 그 살인 사건 또한 결코 계획된 것이 아니다.」</em></p>
 <button id="e6" onclick="ev6('e6')">다른 것은 없는지 본다</button><br>
 <button class="nav-button" onclick="goTo('yeoroom')">나가기</button>
+<p id="evi6-result"></p>
 </div>
 
  <!-- 저택 뒤편:산책로:여로 개인실--> 
@@ -1162,9 +1170,9 @@ function goBack() {
 //여기서부터 특정 장소에서 사용하도록 되어 있는 함수!!!!
 function ev1(buttonId) {
   if (currentUser.POW >= 4) {
-    goTo('evi');
+    goTo('evi1');
   } else {
-    const result = document.getElementById('evi2-result');
+    const result = document.getElementById('evi1-result');
     result.innerText = "자세히 보기에는 지나치게 참혹한 모습이다.";
   }
 }
@@ -1173,7 +1181,7 @@ function ev2(buttonId) {
   if (currentUser.POW >= 4) {
     goTo('evi2');
   } else {
-    const result = document.getElementById('evi4-result');
+    const result = document.getElementById('evi2-result');
     result.innerText = "자세히 살펴보았지만 딱히 눈에 띄는 것이 없다.";
   }
 }
@@ -1182,7 +1190,7 @@ function ev3(buttonId) {
   if (currentUser.STR >= 4) {
     goTo('evi3');
   } else {
-    const result = document.getElementById('evi6-result');
+    const result = document.getElementById('evi3-result');
     result.innerText = "조명을 밀어 보았지만 너무 무거운 탓에 움직여지지 않는다.";
   }
 }
@@ -1191,17 +1199,25 @@ function ev5(buttonId) {
   if (currentUser.OBS >= 4) {
     goTo('evi5');
   } else {
-    const result = document.getElementById('evi8-result');
+    const result = document.getElementById('evi5-result');
     result.innerText = "눈에 띄는 것은 없다.";
   }
 }
 
 function ev6(buttonId) {
-  if (currentUser.LUC >= 4) {
+  if (currentUser.LUC >= 3) {
     goTo('evi6');
   } else {
-    const result = document.getElementById('evi10-result');
-    result.innerText = "딱히 눈에 띄는 것은 없다..";
+    const result = document.getElementById('evi6-result');
+    result.innerText = "딱히 눈에 띄는 것은 없다.";
+  }
+}
+function ev7(buttonId) {
+  if (currentUser.LUC <= 3) {
+    goTo('evi7');
+  } else {
+    const result = document.getElementById('evi7-result');
+    result.innerText = "별다른 일은 일어나지 않았다.";
   }
 }
 
@@ -1549,6 +1565,5 @@ function loadFinalReport() {
 
 
   </script>
-<script src="final-report.js"></script>
 </body>
 </html>
